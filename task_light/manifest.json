@@ -1,0 +1,121 @@
+{
+  "project_id": "BA-050",
+  "name": "从工作光到夜读光",
+  "project_root": "task_light",
+  "version": "1.0",
+  "order": 4672,
+  "type": "单产品商业广告 / 可调台灯",
+  "language": "zh-CN",
+  "author": "PrismTrailLab",
+  "creation": "OpenAI Codex 辅助脚本建模和动画，Blender 原生项目。",
+  "application": {
+    "name": "Blender",
+    "version": "5.3.1",
+    "file": "01_project/task_light.blend",
+    "engine": "Cycles",
+    "device_used": "OptiX",
+    "cpu_render_supported": true,
+    "os_tested": "Windows",
+    "scene": "01  |  Task light",
+    "camera": "Camera | Orbit",
+    "assets": "included_native",
+    "external_libraries": [],
+    "external_dependencies": [],
+    "linked_textures": [],
+    "font_files": [],
+    "required_plugins": []
+  },
+  "animation": {
+    "shot_count": 1,
+    "frame_start": 1,
+    "frame_end": 240,
+    "fps": 24,
+    "duration_seconds": 10,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "rig": "RIG | Adjustable lamp",
+    "bones": [
+      "01 Shoulder",
+      "02 Elbow",
+      "03 Shade"
+    ],
+    "keyframes": [
+      "shoulder",
+      "elbow",
+      "shade",
+      "CCT dial",
+      "panel power",
+      "panel temperature",
+      "diffuser temperature",
+      "camera",
+      "focus",
+      "f-stop"
+    ],
+    "temperature_kelvin": [
+      6500,
+      3000
+    ],
+    "simulations": [],
+    "cache_files": [],
+    "motion_blur_shutter": 0.3
+  },
+  "render": {
+    "path": "04_render/shot01/frame_%04d.png",
+    "blender_output": "//../04_render/shot01/frame_",
+    "type": "PNG RGB 16-bit/channel",
+    "count": 240,
+    "samples_max": 112,
+    "adaptive_threshold": 0.012,
+    "denoise": "OpenImageDenoise",
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure_ev": -0.68,
+    "white_balance_kelvin": 4650,
+    "image_color_space": "sRGB",
+    "render_file_stamp": false,
+    "persistent_data": false
+  },
+  "delivery": {
+    "final": "07_output/task_light.mp4",
+    "preview": "08_preview/shot01.mp4",
+    "preview_resolution": [
+      960,
+      540
+    ],
+    "contact": "08_preview/contact_sheet.png",
+    "offline_review": "08_preview/index.html",
+    "check_frame_numbers": [
+      1,
+      120,
+      240
+    ],
+    "re_render": "08_preview/rerender/frame_%04d.png",
+    "lighting_comparison": "08_preview/lighting/measurements.csv",
+    "shotlist": "shotlist.csv",
+    "checks": "08_preview/CHECKS.md",
+    "encoding": "H.264 MP4 24fps FFmpeg 9.0.2",
+    "external_edit": false,
+    "external_post_production": false,
+    "audio_tracks": 0,
+    "audio_rights_required": false,
+    "checksums": "SHA256SUMS.txt"
+  },
+  "rights": {
+    "attachment": "RIGHTS.md",
+    "asset_manifest": "02_assets/asset_register.csv",
+    "third_party_BOM": "02_assets/third_party_BOM.csv",
+    "third_party_works": [],
+    "external_attribution": [],
+    "license_evidence": [],
+    "scope": "按平台订单约定审看、验收、工程与资产征集、编辑、重渲、展示和广告制作，详见权利附件。",
+    "terms": "https://clawhunt.store/legal#s-terms-c6"
+  },
+  "order_basis": {
+    "seconds": 10,
+    "rate_cny_per_second": 25,
+    "basis_cny": 250,
+    "contract_usd_cents": 3467
+  }
+}

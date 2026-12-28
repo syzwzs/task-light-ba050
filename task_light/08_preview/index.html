@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'sha256-nZ1TqUVhRc1ZbACHXprHMtfNqSL9iQ42EX+CkshczBQ='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>从工作光到夜读光 · BA-050</title>
+<style>
+:root{--ink:#193433;--sea:#114f4b;--brass:#94632e;--paper:#f4f2eb;--line:#d7d7cb;--soft:#506463}
+*{box-sizing:border-box}html{color-scheme:light}body{background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;margin:0;line-height:1.62}
+main{max-width:1230px;margin:auto;padding:0 clamp(18px,4vw,58px) 42px}
+nav,header,footer,.ruler,.pairTop,.bar,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{font-size:13px;padding:24px 0 14px;border-bottom:1px solid var(--line);color:var(--soft)}
+mark{background:transparent;padding:0;color:var(--sea);font:bold 13px/1.5 ui-monospace,monospace;letter-spacing:.085em}
+a{color:var(--sea);text-decoration-color:#99aca3;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+header{padding:35px 0 26px;align-items:end}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3.55vw,48px);letter-spacing:.015em;line-height:1.28;font-weight:650}
+h2{font-size:clamp(21px,2.5vw,30px);line-height:1.34}p{color:var(--soft);font-size:14px}header p{margin-top:10px}
+.eyebrow{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.12em;color:var(--brass);margin:0 0 11px}
+.pill{font-size:14px;text-decoration:none;border-radius:50px;background:var(--ink);color:white;padding:11px 20px;white-space:nowrap}
+.stage{overflow:hidden;border-radius:14px;background:#0c1d24;box-shadow:0 10px 25px #122c3010}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:calc(100svh - 285px);min-height:260px}
+.ruler{padding:13px 17px;color:#ccdad9;gap:8px;background:#112d31;font-size:13px;flex-wrap:wrap}
+.time{font:600 14px/1.4 Consolas,monospace;white-space:nowrap;color:#ffe4b8}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 13px;border-radius:8px}
+button:hover{box-shadow:0 2px 5px #29554e15;border-color:#719593}
+button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c5944a;outline-offset:4px}
+.ruler button{padding:4px 10px;color:white;border:1px solid #597b7c}
+.line{gap:8px}.cards{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 0 54px;gap:12px}.cards button{display:block;text-align:left;padding:14px 17px;line-height:1.6;transition:.14s}
+.cards button b{display:block;font-size:15px}.cards button span{font:12px Consolas,monospace;letter-spacing:.055em;opacity:.82}
+.pairTop{align-items:end;margin-bottom:18px}.pairTop p{margin-top:8px}.bar{gap:6px;flex-wrap:wrap;justify-content:flex-start}.bar button{font:14px/1.4 Consolas,monospace}
+.compare{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:14px;--at:50%;background:#0e2027;user-select:none}
+.compare img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#lit{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.compare:after{content:"";position:absolute;left:var(--at);top:0;bottom:0;width:2px;background:#f6f3dc;box-shadow:1px 0 6px #0003;pointer-events:none}
+.compare span,.compare b{display:block;position:absolute;top:16px;padding:4px 10px;border-radius:6px;font-size:12px;background:#112b2de3;color:white;pointer-events:none}
+.compare span{left:16px}.compare b{right:16px;font-weight:400}
+#handle{position:absolute;left:var(--at);top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;height:38px;background:var(--paper);border-radius:50%;font:22px/1 sans-serif;z-index:1;pointer-events:none}
+#reveal{margin:0;width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid #c5944a;outline-offset:4px}
+.caption{margin-top:12px;display:flex;gap:15px;align-items:start;justify-content:space-between;flex-wrap:wrap}
+.caption output{font:600 15px Consolas,monospace;color:var(--brass)}
+.anchors{margin-top:50px;border-top:1px solid var(--line);padding-top:32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+figure{margin:0}figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}figcaption{font-size:13px;margin-top:7px;color:var(--soft)}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);margin-top:36px;padding:21px 0 0;font-size:13px}
+@media(max-width:760px){header,.pairTop{align-items:start;flex-direction:column}header{padding:22px 0 17px}nav{font-size:12px;padding-top:15px}mark{font-size:11px}.cards{grid-template-columns:1fr 1fr;gap:7px;margin-bottom:33px}.cards button{padding:9px 12px}.pill{padding:7px 14px;font-size:13px}video{max-height:none;min-height:0}.bar{gap:5px}.bar button{padding:6px 9px}.ruler{padding:10px 12px}.grid{grid-template-columns:1fr}.anchors{margin-top:30px}.compare span,.compare b{top:8px}.compare span{left:8px}.compare b{right:8px}.line{flex-wrap:wrap}footer{gap:12px}}
+</style>
+</head>
+<body>
+<main>
+<nav><mark>BA–050　/　SHOT 01</mark><span>Blender 5.3.1　·　Cycles</span></nav>
+<header>
+<div><div class="eyebrow">ADJUSTABLE TASK LIGHT</div><h1>从工作光到夜读光</h1>
+<p>可调台灯　·　单镜头　·　10 秒　·　24 fps　·　静音</p></div>
+<a class="pill" href="../07_output/task_light.mp4">打开 1080p 成片　↗</a>
+</header>
+<section aria-label="成片逐帧查看">
+<div class="stage">
+<video id="clip" controls muted playsinline preload="metadata" poster="keys/f0240.jpg" src="../07_output/task_light.mp4">浏览器暂时无法解码。请直接打开 MP4 成片。</video>
+<div class="ruler"><div class="line"><button id="prev" aria-label="查看上一帧">←</button><output id="time" class="time">共 240 帧</output><button id="next" aria-label="查看下一帧">→</button></div><span id="phase">封面取自尾帧</span><a href="shot01.mp4" style="color:#e5eeeb">轻量预览</a></div>
+</div>
+<div class="cards">
+<button data-go="1"><span>001 – 048</span><b>灯头近景</b></button>
+<button data-go="72"><span>049 – 120</span><b>抬升与前伸</b></button>
+<button data-go="144"><span>121 – 192</span><b>折回与暖光</b></button>
+<button data-go="240"><span>193 – 240</span><b>夜读姿态</b></button>
+</div>
+</section>
+<section aria-label="同帧灯光对照">
+<div class="pairTop"><div><div class="eyebrow">LIGHTING CHECK</div><h2>同一帧，开灯与关灯</h2><p>拖动分界线查看光斑。两侧只改变灯罩内面光源的渲染开关。</p></div>
+<div class="bar" id="positions" aria-label="选择对照帧"></div></div>
+<div class="compare" id="compare">
+<img id="unlit" src="lighting/off_0240.png" alt="面光源关闭"><img id="lit" src="lighting/on_0240.png" alt="面光源开启">
+<span>开灯</span><b>关灯</b><div id="handle">↔</div>
+<input type="range" id="reveal" aria-label="开灯效果所占百分比" min="0" max="100" value="50">
+</div>
+<div class="caption"><output id="kelvin" aria-live="polite">F240　·　3000 K</output><p>对照图 960 × 540　·　白平衡固定 4650 K　·　<a href="lighting/measurements.csv">测量记录</a></p></div>
+</section>
+<section class="anchors"><div class="eyebrow">FRAME CHECK</div><h2>首、中、尾帧</h2>
+<p style="margin-top:8px">左边的链接打开正式渲染图，右边的链接打开工程换目录后的同帧复渲图。</p>
+<div class="grid" id="keys"></div>
+</section>
+<footer><a href="../01_project/task_light.blend">可编辑工程</a><a href="contact_sheet.png">联系表</a><a href="../manifest.json">工程清单</a><a href="../shotlist.csv">分镜表</a><a href="CHECKS.md">验证记录</a><a href="../RIGHTS.md">来源与授权</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),vid=el("clip"),pad=(n,k=3)=>String(n).padStart(k,'0')
+const limit=n=>Math.max(1,Math.min(240,n))
+const now=()=>limit(1+Math.floor((vid.currentTime+0.000005)*24))
+const cards=[...document.querySelectorAll('[data-go]')]
+function paint(f){el("time").textContent=pad(f)+' / 240'
+ const k=f<=48?0:f<=120?1:f<=192?2:3
+ el("phase").textContent=['冷白工作光','肩轴抬升，上臂前伸','灯臂回落，色温降低','暖光阅读'][k]
+ cards.forEach((c,i)=>c.setAttribute('aria-pressed',String(k===i)))}
+function seek(f){vid.pause();f=limit(f);vid.currentTime=(f-.5)/24;paint(f)}
+cards.forEach(c=>c.onclick=()=>seek(+c.dataset.go))
+el('prev').onclick=()=>seek(now()-1)
+el('next').onclick=()=>seek(now()+1)
+function tick(){paint(now());if(!vid.paused&&!vid.ended)requestAnimationFrame(tick)}
+vid.onplay=tick;vid.onpause=()=>paint(now());vid.onseeked=()=>paint(now());vid.onended=()=>paint(240)
+el('reveal').oninput=e=>el("compare").style.setProperty("--at",e.target.value+'%')
+const data=[[48,6500],[72,6500],[120,6500],[144,5415],[156,4510],[192,3000],[240,3000]]
+function show(f,k){
+ el('lit').src='lighting/on_'+pad(f,4)+'.png'
+ el('unlit').src='lighting/off_'+pad(f,4)+'.png'
+ el('kelvin').textContent='F'+pad(f)+'　·　'+k+' K'
+ for(const b of el('positions').children)b.setAttribute('aria-pressed',String(+b.dataset.f===f))
+}
+for(const [f,k]of data){
+ const b=document.createElement('button');b.dataset.f=f;b.textContent=pad(f);b.title='第 '+f+' 帧'
+ b.onclick=()=>show(f,k);el('positions').append(b)
+}
+show(240,3000)
+for(const n of [1,120,240]){
+ const f=pad(n,4),base='../04_render/shot01/frame_'+f+'.png',copy='rerender/frame_'+f+'.png',fig=document.createElement('figure')
+ fig.innerHTML='<a href="'+base+'"><img alt="第 '+n+' 帧全图" loading="lazy" src="keys/f'+f+'.jpg"></a><figcaption>F'+pad(n)+'　<a href="'+base+'">原帧</a>　/　<a href="'+copy+'">复渲</a></figcaption>'
+ el('keys').append(fig)
+}
+</script>
+</body>
+</html>

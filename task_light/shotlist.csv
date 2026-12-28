@@ -1,0 +1,2 @@
+﻿shot_id,name,scene,project,frame_in,frame_out,fps,seconds,width,height,renderer,camera,animation,render_sequence,movie,external_post,audio,simulations
+shot01,从工作光到夜读光,01  |  Task light,01_project/task_light.blend,1,240,24,10,1920,1080,Cycles 112 max,Camera | Orbit,1–48 灯头近景拉开。49–120 肩轴抬升，灯臂前伸。121–192 灯臂折回，6500 K 渐变至 3000 K。193–240 暖色定姿，镜头移至桌边。,04_render/shot01/frame_%04d.png,07_output/task_light.mp4,none,silent,none
